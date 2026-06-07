@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fahim Thanzeel — Data &amp; Business Analyst</title>
+<meta name="description" content="Fahim Thanzeel — Data &amp; Business Analyst. MBA in Business Analytics. SQL, Power BI, Python, and AI-assisted analytics turning data into decisions." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F3EE; --surface:#FCFBF8; --ink:#16171B; --muted:#56585F;
+    --line:rgba(20,22,28,.11); --accent:#2536E0; --accent-soft:rgba(37,54,224,.09);
+    --grid:rgba(20,22,28,.045);
+    --font-display:'Fraunces',Georgia,serif;
+    --font-sans:'Hanken Grotesk',system-ui,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --maxw:1080px;
+  }
+  html[data-theme="dark"]{
+    --bg:#0D0E12; --surface:#14161C; --ink:#ECEDEA; --muted:#9A9CA4;
+    --line:rgba(255,255,255,.12); --accent:#7C88FF; --accent-soft:rgba(124,136,255,.14);
+    --grid:rgba(255,255,255,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--font-sans);
+    line-height:1.6; font-size:17px; -webkit-font-smoothing:antialiased;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:34px 34px;
+    transition:background-color .4s ease,color .4s ease;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .mono{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+    background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .brand{font-family:var(--font-mono);font-weight:500;font-size:.9rem;letter-spacing:.02em}
+  .brand b{color:var(--accent)}
+  .navlinks{display:flex;gap:30px;align-items:center}
+  .navlinks a{font-size:.82rem;color:var(--muted);font-family:var(--font-mono);letter-spacing:.04em;transition:color .2s;position:relative}
+  .navlinks a:hover,.navlinks a.active{color:var(--ink)}
+  .navlinks a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--accent)}
+  .toggle{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:transparent;cursor:pointer;
+    display:grid;place-items:center;color:var(--ink);transition:.25s}
+  .toggle:hover{border-color:var(--accent);color:var(--accent);transform:rotate(20deg)}
+  .menubtn{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:40px;height:38px;color:var(--ink);cursor:pointer;font-size:1.1rem}
+
+  /* HERO */
+  .hero{padding:120px 0 90px;position:relative}
+  .eyebrow{color:var(--accent);margin-bottom:26px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--accent);display:inline-block}
+  .hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(3rem,9vw,6.2rem);line-height:.96;letter-spacing:-.02em;margin-bottom:24px}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .lede{font-size:clamp(1.05rem,2.4vw,1.35rem);max-width:620px;color:var(--muted);margin-bottom:34px}
+  .lede b{color:var(--ink);font-weight:600}
+  .pill{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+    border:1px solid var(--line);border-radius:100px;padding:7px 15px;color:var(--muted);margin-bottom:38px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#16b364;box-shadow:0 0 0 0 rgba(22,179,100,.5);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,179,100,.45)}70%{box-shadow:0 0 0 7px rgba(22,179,100,0)}100%{box-shadow:0 0 0 0 rgba(22,179,100,0)}}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:.8rem;letter-spacing:.03em;
+    padding:13px 22px;border-radius:9px;border:1px solid var(--ink);transition:.25s;cursor:pointer}
+  .btn-primary{background:var(--ink);color:var(--bg)}
+  .btn-primary:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-2px)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  .iconlinks{display:flex;gap:8px}
+  .iconlinks a{width:46px;height:46px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;color:var(--muted);transition:.25s}
+  .iconlinks a:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:70px}
+  .stat{background:var(--surface);padding:26px 24px}
+  .stat .num{font-family:var(--font-display);font-size:2.1rem;font-weight:500;letter-spacing:-.01em;line-height:1}
+  .stat .lbl{color:var(--muted);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;margin-top:10px}
+
+  /* SECTIONS */
+  section{padding:84px 0;border-top:1px solid var(--line)}
+  .shead{display:flex;align-items:baseline;gap:16px;margin-bottom:48px}
+  .shead .idx{color:var(--accent)}
+  .shead h2{font-family:var(--font-display);font-weight:400;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.01em}
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:54px}
+  .about-grid p{margin-bottom:18px;font-size:1.06rem}
+  .about-grid p:last-child{margin-bottom:0}
+  .about-side{font-family:var(--font-mono);font-size:.82rem;color:var(--muted)}
+  .about-side .row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}
+  .about-side .row span:last-child{color:var(--ink)}
+
+  /* SKILLS */
+  .skillgroup{display:grid;grid-template-columns:200px 1fr;gap:26px;padding:24px 0;border-bottom:1px solid var(--line)}
+  .skillgroup:last-child{border-bottom:none}
+  .skillgroup h3{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;padding-top:5px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{font-size:.86rem;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);transition:.2s}
+  .chip:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* PROJECTS */
+  .proj{display:grid;grid-template-columns:64px 1fr;gap:24px;padding:36px 0;border-bottom:1px solid var(--line);transition:.3s;position:relative}
+  .proj:last-of-type{border-bottom:1px solid var(--line)}
+  .proj:hover{padding-left:10px}
+  .proj .pidx{font-family:var(--font-mono);color:var(--accent);font-size:.9rem;padding-top:6px}
+  .proj h3{font-family:var(--font-display);font-weight:500;font-size:1.5rem;margin-bottom:8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .proj h3 .arrow{font-family:var(--font-sans);color:var(--muted);transition:.25s;font-size:1.1rem}
+  .proj:hover h3 .arrow{color:var(--accent);transform:translate(4px,-4px)}
+  .proj p{color:var(--muted);max-width:660px;margin-bottom:16px}
+  .ptags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .ptag{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:4px 9px}
+  .metrics{display:flex;flex-wrap:wrap;gap:20px}
+  .metrics .m{font-family:var(--font-mono);font-size:.78rem;color:var(--ink)}
+  .metrics .m b{color:var(--accent);font-size:1.05rem}
+  .more{margin-top:44px}
+  .more h4{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  .morelist{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .morelist a{background:var(--surface);padding:18px 20px;display:flex;justify-content:space-between;align-items:center;transition:.2s}
+  .morelist a:hover{background:var(--accent-soft)}
+  .morelist a span:first-child{font-weight:500}
+  .morelist a .t{font-family:var(--font-mono);font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+  /* TIMELINE */
+  .tl{position:relative;padding-left:26px}
+  .tl::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:1px;background:var(--line)}
+  .tlitem{position:relative;padding:0 0 38px}
+  .tlitem:last-child{padding-bottom:0}
+  .tlitem::before{content:"";position:absolute;left:-26px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .tlitem .when{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.05em;color:var(--accent);margin-bottom:6px}
+  .tlitem h3{font-family:var(--font-display);font-weight:500;font-size:1.28rem;margin-bottom:2px}
+  .tlitem .org{color:var(--muted);font-size:.92rem;margin-bottom:10px}
+  .tlitem ul{list-style:none;color:var(--muted);font-size:.95rem}
+  .tlitem li{padding-left:18px;position:relative;margin-bottom:5px}
+  .tlitem li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+
+  /* EDU */
+  .edu{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .edu .card{background:var(--surface);padding:28px}
+  .edu .deg{font-family:var(--font-display);font-size:1.3rem;font-weight:500;margin-bottom:4px}
+  .edu .uni{color:var(--muted);margin-bottom:12px}
+  .edu .yr{font-family:var(--font-mono);font-size:.72rem;color:var(--accent);letter-spacing:.05em}
+
+  /* CONTACT */
+  .contact{text-align:center;padding:110px 0}
+  .contact .mono{color:var(--accent);margin-bottom:22px}
+  .contact h2{font-family:var(--font-display);font-weight:400;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1;letter-spacing:-.02em;margin-bottom:30px}
+  .contact a.mail{font-family:var(--font-display);font-style:italic;color:var(--accent);border-bottom:2px solid transparent;transition:.25s}
+  .contact a.mail:hover{border-color:var(--accent)}
+  .contact .sub{color:var(--muted);max-width:480px;margin:0 auto 36px}
+  .csocials{display:flex;gap:14px;justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:30px 0}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  footer .mono{color:var(--muted)}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:820px){
+    .navlinks{display:none}
+    .menubtn{display:block}
+    .navlinks.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}
+    .navlinks.open a{padding:14px 28px}
+    .navlinks.open a.active::after{display:none}
+    .about-grid,.stats,.morelist,.edu{grid-template-columns:1fr}
+    .skillgroup{grid-template-columns:1fr;gap:12px}
+    .proj{grid-template-columns:1fr;gap:8px}
+    .proj .pidx{padding-top:0}
+    .hero{padding:80px 0 60px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="#top" class="brand">fahim<b>.</b>thanzeel</a>
+    <div class="navlinks" id="nav">
+      <a href="#about">01 / About</a>
+      <a href="#skills">02 / Skills</a>
+      <a href="#work">03 / Work</a>
+      <a href="#experience">04 / Experience</a>
+      <a href="#contact">05 / Contact</a>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="toggle" id="themeBtn" aria-label="Toggle theme">◐</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu">≡</button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-top:none">
+    <div class="wrap">
+      <div class="eyebrow mono reveal">Data &amp; Business Analyst</div>
+      <h1 class="reveal" style="transition-delay:.05s">Fahim<br>Thanzeel<em>.</em></h1>
+      <p class="lede reveal" style="transition-delay:.1s">I turn messy, multi-source data into <b>dashboards, decisions, and AI-assisted workflows</b> — bridging the gap between business questions and the numbers that answer them.</p>
+      <div class="pill reveal" style="transition-delay:.15s"><span class="dot"></span> Open to Analyst roles · Open to relocation</div>
+      <div class="cta reveal" style="transition-delay:.2s">
+        <a class="btn btn-primary" href="resume.pdf" target="_blank">↓ Résumé</a>
+        <a class="btn btn-ghost" href="mailto:fahimtenzel@gmail.com">✉ Get in touch</a>
+        <div class="iconlinks">
+          <a href="https://github.com/fahimtenzel" target="_blank" aria-label="GitHub">GH</a>
+          <a href="https://linkedin.com/in/fahimthanzeel" target="_blank" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+
+      <div class="stats reveal" style="transition-delay:.25s">
+        <div class="stat"><div class="num">$12.64M</div><div class="lbl">Sales data analyzed</div></div>
+        <div class="stat"><div class="num">25K+</div><div class="lbl">Records modeled in SQL</div></div>
+        <div class="stat"><div class="num">2×</div><div class="lbl">Analytics internships</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="shead reveal"><span class="idx mono">01</span><h2>About</h2></div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>I'm a Business Analytics MBA from the University of Hyderabad with a slightly unusual starting point — a background in Geology that taught me to read patterns in complex, noisy systems before I ever opened a SQL editor.</p>
+          <p>Today I work across the full analytics loop: pulling and cleaning data with SQL and Python, building dashboards in Power BI and Tableau, and translating the output into recommendations a non-technical stakeholder can act on. Recently I've been folding AI and NLP into that workflow — automating classification, summarization, and reporting tasks that used to be manual.</p>
+          <p>I care less about charts that look good and more about charts that change a decision.</p>
+        </div>
+        <div class="about-side reveal" style="transition-delay:.1s">
+          <div class="row"><span>Location</span><span>Hyderabad, IN</span></div>
+          <div class="row"><span>Education</span><span>MBA · Analytics</span></div>
+          <div class="row"><span>Focus</span><span>Data / BA</span></div>
+          <div class="row"><span>Stack</span><span>SQL · Python · BI</span></div>
+          <div class="row"><span>Languages</span><span>EN · ML · HI</span></div>
+          <div class="row"><span>Status</span><span>Available</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="shead reveal"><span class="idx mono">02</span><h2>Skills &amp; Tools</h2></div>
+      <div class="skillgroup reveal">
+        <h3>Languages &amp; Query</h3>
+        <div class="chips"><span class="chip">SQL (MySQL)</span><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Excel</span></div>
+      </div>
+      <div class="skillgroup reveal">
+        <h3>BI &amp; Visualization</h3>
+        <div class="chips"><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Streamlit</span><span class="chip">Dashboard Design</span><span class="chip">Data Storytelling</span></div>
+      </div>
+      <div class="skillgroup reveal">
+        <h3>Analytics</h3>
+        <div class="chips"><span class="chip">EDA</span><span class="chip">Statistical Analysis</span><span class="chip">A/B Testing</span><span class="chip">Regression</span><span class="chip">Classification</span><span class="chip">KPI Tracking</span></div>
+      </div>
+      <div class="skillgroup reveal">
+        <h3>Business Analysis</h3>
+        <div class="chips"><span class="chip">Requirement Gathering</span><span class="chip">Process Mapping</span><span class="chip">Gap Analysis</span><span class="chip">Stakeholder Coordination</span><span class="chip">Agile / Scrum</span></div>
+      </div>
+      <div class="skillgroup reveal">
+        <h3>AI &amp; Automation</h3>
+        <div class="chips"><span class="chip">NLP</span><span class="chip">RAG / LLM apps</span><span class="chip">AI-assisted workflows</span><span class="chip">Google Apps Script</span><span class="chip">Git / GitHub</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="shead reveal"><span class="idx mono">03</span><h2>Selected Work</h2></div>
+
+      <a class="proj reveal" href="https://github.com/fahimtenzel/Retail-Sales-Intelligence-Dashboard" target="_blank">
+        <div class="pidx">01</div>
+        <div>
+          <h3>Retail Sales Intelligence Dashboard <span class="arrow">↗</span></h3>
+          <p>An end-to-end business analytics solution analyzing global retail performance with SQL and Power BI — surfacing revenue drivers, profitability patterns, and loss-making products across a four-page executive dashboard that closes with strategic recommendations.</p>
+          <div class="ptags"><span class="ptag">SQL · MySQL</span><span class="ptag">Power BI</span><span class="ptag">Excel</span></div>
+          <div class="metrics"><div class="m"><b>$12.64M</b> sales analyzed</div><div class="m"><b>25,000+</b> orders</div><div class="m"><b>4</b> dashboard pages</div></div>
+        </div>
+      </a>
+
+      <a class="proj reveal" href="https://github.com/fahimtenzel/Intelligent_Ticket_Automation_Dashboard" target="_blank">
+        <div class="pidx">02</div>
+        <div>
+          <h3>Intelligent Ticket Automation Dashboard <span class="arrow">↗</span></h3>
+          <p>An AI-assisted system that auto-classifies support-ticket category and priority and uses an agent to suggest summaries, responses, and routing — solving manual ticket-handling inefficiency. Built on an NLP/ML pipeline feeding an interactive Streamlit dashboard.</p>
+          <div class="ptags"><span class="ptag">Python</span><span class="ptag">NLP / ML</span><span class="ptag">Streamlit</span><span class="ptag">AI Agent</span></div>
+          <div class="metrics"><div class="m"><b>End-to-end</b> pipeline</div><div class="m"><b>Auto</b> priority + routing</div></div>
+        </div>
+      </a>
+
+      <a class="proj reveal" href="https://github.com/fahimtenzel/ats-rescue" target="_blank">
+        <div class="pidx">03</div>
+        <div>
+          <h3>ATS Resume Analyzer <span class="arrow">↗</span></h3>
+          <p>A business-use-case tool that diagnoses gaps in manual resume screening, scoring resumes for ATS compatibility and keyword relevance and returning actionable recommendations — turning unstructured text into a repeatable, measurable process.</p>
+          <div class="ptags"><span class="ptag">Python</span><span class="ptag">NLP</span><span class="ptag">Scoring Logic</span></div>
+          <div class="metrics"><div class="m"><b>Structured</b> screening pipeline</div></div>
+        </div>
+      </a>
+
+      <div class="more reveal">
+        <h4>// Selected other work</h4>
+        <div class="morelist">
+          <a href="https://github.com/fahimtenzel/RAG_naturalfarming" target="_blank"><span>RAG — Natural Farming Q&amp;A</span><span class="t">LLM · Python ↗</span></a>
+          <a href="https://github.com/fahimtenzel/Talent-Pool-Intelligence_BD" target="_blank"><span>Talent Pool Intelligence</span><span class="t">Big Data · EDA ↗</span></a>
+          <a href="https://github.com/fahimtenzel/News-Classifier-Analysis" target="_blank"><span>News Classifier Analysis</span><span class="t">ML · NLP ↗</span></a>
+          <a href="https://github.com/fahimtenzel" target="_blank"><span>More on GitHub</span><span class="t">View all ↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="shead reveal"><span class="idx mono">04</span><h2>Experience</h2></div>
+      <div class="tl">
+        <div class="tlitem reveal">
+          <div class="when">Jul 2025 — Aug 2025</div>
+          <h3>Sustainability Analyst Intern (Business Analytics)</h3>
+          <div class="org">Prozero Carbon · Remote</div>
+          <ul>
+            <li>Translated client reporting requirements into structured datasets and KPIs across 180+ companies.</li>
+            <li>Built Power BI dashboards communicating insights to non-technical stakeholders.</li>
+          </ul>
+        </div>
+        <div class="tlitem reveal">
+          <div class="when">May 2025 — Jul 2025</div>
+          <h3>Data Analytics &amp; Data Science Intern</h3>
+          <div class="org">Celebal Technologies · Hyderabad</div>
+          <ul>
+            <li>Performed data cleaning, EDA, and feature engineering on structured datasets.</li>
+            <li>Built dashboards and Streamlit apps and applied regression/classification techniques across end-to-end workflows.</li>
+          </ul>
+        </div>
+        <div class="tlitem reveal">
+          <div class="when">Jun 2024 — May 2026</div>
+          <h3>Placement Coordinator (Business Operations &amp; Analytics)</h3>
+          <div class="org">School of Management Studies, University of Hyderabad</div>
+          <ul>
+            <li>Coordinated between recruiters, students, and faculty; analyzed pipeline data to drive process improvements.</li>
+            <li>Automated communication workflows with Apps Script, cutting manual effort by ~70%.</li>
+          </ul>
+        </div>
+        <div class="tlitem reveal">
+          <div class="when">May 2022 — May 2024</div>
+          <h3>Digital Communication Officer</h3>
+          <div class="org">ALBIRR Schools · Kozhikode, Kerala</div>
+          <ul>
+            <li>Analyzed engagement metrics to inform content strategy and prepared performance reports for management.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:56px" class="reveal">
+        <div class="shead"><span class="idx mono">05</span><h2>Education</h2></div>
+        <div class="edu">
+          <div class="card">
+            <div class="deg">MBA, Business Analytics</div>
+            <div class="uni">University of Hyderabad</div>
+            <div class="yr">2024 — 2026</div>
+          </div>
+          <div class="card">
+            <div class="deg">B.Sc, Geology</div>
+            <div class="uni">Kannur University</div>
+            <div class="yr">2019 — 2022</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="border-top:1px solid var(--line)">
+    <div class="wrap contact">
+      <div class="mono reveal">// Let's build something measurable</div>
+      <h2 class="reveal" style="transition-delay:.05s">Have a role or a<br>dataset in mind?</h2>
+      <p class="sub reveal" style="transition-delay:.1s">I'm open to Data Analyst and Business Analyst opportunities, and happy to relocate. The fastest way to reach me is email.</p>
+      <div class="reveal" style="transition-delay:.15s;font-size:clamp(1.4rem,4vw,2.2rem);margin-bottom:34px">
+        <a class="mail" href="mailto:fahimtenzel@gmail.com">fahimtenzel@gmail.com</a>
+      </div>
+      <div class="csocials reveal" style="transition-delay:.2s">
+        <a class="btn btn-ghost" href="https://linkedin.com/in/fahimthanzeel" target="_blank">in · LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/fahimtenzel" target="_blank">GH · GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">© <span id="yr"></span> Fahim Thanzeel</span>
+    <span class="mono">Built &amp; hosted on GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // theme (in-memory; respects system preference on load)
+  const html = document.documentElement;
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  html.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  // mobile menu
+  const nav = document.getElementById('nav');
+  document.getElementById('menuBtn').addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // active nav on scroll
+  const links = [...document.querySelectorAll('.navlinks a')];
+  const sections = links.map(l => document.querySelector(l.getAttribute('href')));
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        links.forEach(l => l.classList.remove('active'));
+        const i = sections.indexOf(e.target);
+        if (i > -1) links[i].classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => s && spy.observe(s));
+</script>
+</body>
+</html>
